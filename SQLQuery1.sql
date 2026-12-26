@@ -11,7 +11,7 @@ order by termdate desc;
 --------------
 -- There is some issue in termdate format and data type so let's fix it
 update HR
-set termdate = format(convert(datetime, left(termdate, 19), 120), 'yyyy-mm-dd');
+set termdate = format(convert(datetime, left(termdate, 19), 120), 'yyyy-MM-dd');
 --------------
 -- in MSsql we can't update column data type so we well create another column
 alter table HR
@@ -23,7 +23,7 @@ set new_termdate = case when termdate is not null and isdate(termdate) = 1 then 
 --------------
 --let's create new column called age
 alter table HR
-add age nvarchar(50);
+add age int;
 --------------
 -- calculate age from birthdate
 update HR
@@ -41,9 +41,9 @@ from HR;
 SELECT age_group, COUNT(*) AS count
 FROM
 (SELECT CASE
-			WHEN age <= 22 AND age <= 30 THEN '21 to 30'
-			WHEN age <= 31 AND age <= 40 THEN '31 to 40'
-			WHEN age <= 41 AND age <= 50 THEN '41-50'
+			WHEN age >= 21 AND age <= 30 THEN '21 to 30'
+			WHEN age >= 31 AND age <= 40 THEN '31 to 40'
+			WHEN age >= 41 AND age <= 50 THEN '41-50'
 			ELSE '50+'
 		END AS age_group
 		FROM HR
@@ -56,9 +56,9 @@ ORDER BY age_group;
 SELECT age_group, gender, COUNT(*) AS count
 FROM
 (SELECT CASE
-			WHEN age <= 22 AND age <= 30 THEN '22 to 30'
-			WHEN age <= 31 AND age <= 40 THEN '31 to 40'
-			WHEN age <= 41 AND age <= 50 THEN '41-50'
+			WHEN age >= 21 AND age <= 30 THEN '21 to 30'
+			WHEN age >= 31 AND age <= 40 THEN '31 to 40'
+			WHEN age >= 41 AND age <= 50 THEN '41-50'
 			ELSE '50+'
 		END AS age_group, gender
 		FROM HR
